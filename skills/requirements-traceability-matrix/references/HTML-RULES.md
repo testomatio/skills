@@ -44,8 +44,9 @@ One block per action, with the skill and the IDs it applies to (if applicable), 
 
 #### Footer
 
-Separated by a line.
+Separated by a line. Gray-colored text. One line per item.
 
-Gray-colored text.
-
-Requirements (source, scope), Test cases (source, scope), Matrix (direction), Date. One line each.
+- {Requirements (source, scope)}
+- {Test cases (source, scope)}
+- {Matrix (direction)}
+- {Date}

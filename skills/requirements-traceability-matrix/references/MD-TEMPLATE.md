@@ -37,5 +37,7 @@ Test cases: {n} in scope, {n} orphan.
 ## Excluded
 - {requirement ID or test case ID}: {reason}
 
-Requirements: {source, scope}. Test cases: {source, scope}. Date: {date}. One line each.
+Requirements: {source, scope}.
+Test cases: {source, scope}.
+Date: {date}.
 ```
