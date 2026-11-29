@@ -34,6 +34,11 @@ Omit empty sections.
 - Controls share one style (border, radius, height, hover, focus ring): on/off settings (grouping, test case count) are toggle switches, sorting is a dropdown with its label and a chevron inside one control. No raw browser checkboxes or selects; set `color-scheme` so native popups follow the theme.
 - ID chips: `display: inline-block; white-space: nowrap`. The background must never wrap or clip; tooltips must not change the layout.
 
+#### Rules
+
+- Better to use custom elements instead of default browser ones.
+- Table elements should not jump on hover/expand/collapse.
+
 #### Next actions
 
 One block per action, with the skill and the IDs it applies to (if applicable), as a ready prompt in a code block with a Copy button. Example:
