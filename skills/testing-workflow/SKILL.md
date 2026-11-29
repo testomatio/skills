@@ -31,6 +31,7 @@ Orchestrates the test case lifecycle by routing requests to specialized skills a
 | `debug-fix-failed-flaky-autotests`   | Diagnose and fix failing or flaky autotests (heal autotests)                      |
 | `analyze-run-report`                 | Cluster a run's failures by origin; defects vs automation/environment issues      |
 | `qa-test-code-coverage`              | Map manual & automated tests to source files (`coverage.tests.yml`)               |
+| `requirements-traceability-matrix`   | Map requirements to test cases and back: covered, partial, not covered, orphans |
 | `setup-ci-automation`                | Investigate a project's CI and deploy automated QA workflows into it              |
 | `setup-change-aware-pr-testing`      | Set up CI so PRs create scoped runs and launch affected automated tests           |
 | `run-tests-with-testomatio-reporter` | Create/launch test runs via the reporter CLI (manual, mixed, remote)              |
@@ -169,7 +170,7 @@ After fixes fully completed, suggest next actions:
 ### Coverage Mapping Flow
 
 ```
-User: asks to run only affected tests, build a traceability matrix, or set up change-aware regression
+User: asks to run only affected tests, map tests to source code, or set up change-aware regression
 =>
 Use `qa-test-code-coverage` to generate the coverage mapping file (manual & automated tests)
 =>
