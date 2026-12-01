@@ -42,6 +42,7 @@ If number of low level entities is too high, decide based on context or ask user
 4. Identifiers should be unique
 
   Each requirement and each test case should have a unique identifier. Make sure they: exist, are unique. If not – suggest/ask user to create/update them first.
+  If no test case IDs, suggest to upload test cases to Testomat.io and to obtain IDs. (Use `upload-test-cases` skill.)
 
 ## Matrix
 
