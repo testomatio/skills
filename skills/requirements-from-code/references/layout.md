@@ -32,6 +32,7 @@ requirements/
 - Breadcrumb that matches folders.
 - Feature description.
 - `## Behaviors`: [behaviors.md](behaviors.md).
+- UI elements, statuses, and messages formatted by [formatting.md](formatting.md), in the description too.
 
 ## Catalog feature YAML
 
@@ -53,7 +54,7 @@ tests:                          # tests that cover the feature
 
 ### Mismatch page
 
-A reader learns what disagrees from the first lines, without opening the sources.
+A reader learns what disagrees from the first lines, without opening the sources. Every section, the title and the Sources table included, is formatted by [formatting.md](formatting.md).
 
 File name: follow existing file name pattern or kebab-case of the title by default.
 
@@ -76,12 +77,12 @@ Feature: [Reports › Upload results](../features/reports/upload-results.md)
 
 The code retries a failed upload 3 times; the docstring and developer docs say 5.
 
-- **Code:** A failed upload is retried 3 times, then the run shows "Upload failed".
+- **Code:** A failed upload is retried 3 times, then the run gets `Failed`, shows "Upload failed" and the **Retry upload** button.
 - **Docstring, developer docs:** A failed upload is retried 5 times.
 
 ## Impact
 
-Low. On a flaky network, "Upload failed" shows after 3 attempts, sooner than a developer reading the docs expects.
+Low. On a flaky network, "Upload failed" shows after 3 attempts, sooner than a developer reading the docs expects. The user clicks **Retry upload** to try again.
 
 ## Solution
 

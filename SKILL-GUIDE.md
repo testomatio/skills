@@ -47,7 +47,7 @@ One or two sentences on what the skill does.
 
 - Exact commands, package names, config snippets, env vars, URLs, file formats.
 - Product decisions: approval gates, output formats, directory conventions, ordering.
-- Non-obvious constraints, e.g. "never generate IDs", "never use python", "max 3 attempts".
+- Non-obvious constraints, e.g. "never generate/invent IDs", "never use python", "max 3 attempts".
 - An example only if it shows input/output the steps don't already define.
 
 ## What to leave out
