@@ -59,6 +59,8 @@ Good vs bad:
 
 - Add preconditions for setup that is required for the test to run but is not part of the test actions.
 - Define the preconditions and initial state of the system as bullet points.
+- Precondition describes the already done action or state. E.g. `User is logged in`, `Project is created`.
+- No actions like "click"; all actiosn are in steps.
 - If relevant, include the user role.
 - Skip preconditions that are not needed or repeat the suite description.
 - Do not include preconditions like "service is running" unless the user explicitly mentioned them or the test is about them.
