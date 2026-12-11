@@ -6,7 +6,7 @@ description: >-
   Use when the user asks to build or update the requirements/wiki/specification/docs from code.
 metadata:
   author: Testomat.io
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Requirements from code
@@ -40,7 +40,7 @@ Output folder: `requirements/actual/{source-name}/`
 - [ ] 6. Report
 ```
 
-Read [references/behaviors.md](references/behaviors.md) and [references/layout.md](references/layout.md) before writing files.
+Read [references/behaviors.md](references/behaviors.md), [references/layout.md](references/layout.md), and [references/formatting.md](references/formatting.md) before writing files.
 
 ## Rules
 
@@ -51,6 +51,7 @@ Read [references/behaviors.md](references/behaviors.md) and [references/layout.m
 - Domain terms (prefer the docs' terms), one term per concept across the requirements.
 - Update catalog file names and content as you get more info about the features.
 - Treat and describe features as end-to-end flows or use cases, not just "actions" from code.
+- Format every UI element, status, and message the product shows by its kind ([references/formatting.md](references/formatting.md)), in all written content: feature pages, mismatches, READMEs, the report.
 
 ## 1. Catalog
 
@@ -66,7 +67,7 @@ Write the `features/` indexes before any feature page.
 
 ## 3. Feature pages
 
-One subagent per area, in parallel (`update`: affected areas only). Each subagent gets: the area, its subareas and catalog features (feature YAMLs), allowed code paths, the Domain from `features/.catalog/README.md`, the rules above, [references/behaviors.md](references/behaviors.md), [references/layout.md](references/layout.md). `update` also: the area's existing pages and mismatches, and its changed features.
+One subagent per area, in parallel (`update`: affected areas only). Each subagent gets: the area, its subareas and catalog features (feature YAMLs), allowed code paths, the Domain from `features/.catalog/README.md`, the rules above, [references/behaviors.md](references/behaviors.md), [references/layout.md](references/layout.md), [references/formatting.md](references/formatting.md). `update` also: the area's existing pages and mismatches, and its changed features.
 
 Subagent, per feature, starting from its catalog links:
 
@@ -100,12 +101,13 @@ Structure
 Content
 - [ ] Every feature page has a Description and at least one behavior under Behaviors; every behavior passes the check in [references/behaviors.md](references/behaviors.md)
 - [ ] Every disagreement between code and claims has a mismatch page
+- [ ] Every control, navigation path, title, status, message, and value is formatted by [references/formatting.md](references/formatting.md); no bold or italic for emphasis
 - [ ] update: resolved mismatches removed; nothing left for deleted code
 ```
 
 ## 6. Report
 
-Where to start. Results (`update`: features added, changed, removed). Mismatches by kind, highest user impact first. Catalog errors. Open questions.
+Formatted by [references/formatting.md](references/formatting.md). Where to start. Results (`update`: features added, changed, removed). Mismatches by kind, highest user impact first. Catalog errors. Open questions.
 
 ## Next actions
 
