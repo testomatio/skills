@@ -184,6 +184,8 @@ Size it to the Step 2 tier:
 - 🧨 exhaustive — full coverage
 - ✏️ other — follow what the user described
 
+One checklist item = one user flow. Merge items that are only observations inside the same flow (e.g. `Widget is shown` and `Counter is shown` belong to `Link an issue`). Keep negative and edge cases as separate items.
+
 Example:
 
 ```markdown
@@ -246,7 +248,7 @@ Format rules:
 - Do not use labels if you are not aware of any existing ones.
 - If reasonable, add test metadata (priority, preconditions, test data, labels, tags) based on the analyzed context.
 - Use concrete, executable values. **Do NOT introduce `${...}` placeholders in first-pass generation.** Parametrize only genuinely reused or data-driven values; format them as `${variable}` in backticks.
-- **NEVER generate test or suite IDs of any kind:**
+- **NEVER generate/invent test or suite IDs:**
   - Do NOT include Testomat.io IDs (`id: @T*`, `id: @S*`, e.g. `@T12345678`, `@S380c64db`).
   - Do NOT include custom/random IDs (e.g. `TC-001`, `TC-R001`, `SUITE-01`) in `id:` fields, titles, or anywhere else.
   - Testomat.io IDs are server-generated and assigned when the user runs `check-tests push` with `--update-ids` (or via the `sync-test-cases-with-tms` skill). Never add IDs at generation time.

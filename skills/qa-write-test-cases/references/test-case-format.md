@@ -47,7 +47,7 @@ Metadata is inside an HTML comment block: `<!-- suite ... -->`.
 
 | Field      | Type   | Description                                                                                        |
 | ---------- | ------ | -------------------------------------------------------------------------------------------------- |
-| `id`       | string | **Required.** Suite UID in format `@S{uid}` 8-chars (e.g. `@S380c64db`). Used for sync and import. |
+| `id`       | string | Suite UID in format `@S{uid}` 8-chars (e.g. `@S380c64db`). Used for sync and import. Assigned by Testomat.io on push; never write it when generating. |
 | `emoji`    | string | Emoji for the suite (e.g. `🙂`, `🔐`).                                                             |
 | `tags`     | string | Comma-separated tags not in the title (e.g. `smoke, regression`).                                  |
 | `labels`   | string | Comma-separated labels in `Label: value` or `Label` format (e.g. `Priority:High, Component:Auth`). |
@@ -61,7 +61,7 @@ Metadata is inside an HTML comment block: `<!-- test ... -->`.
 
 | Field      | Type    | Description                                                                                           |
 | ---------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| `id`       | string  | Test UID in format `@T{uid}` 8-chars (e.g. `@T12345678`). Optional; used for matching existing tests. |
+| `id`       | string  | Test UID in format `@T{uid}` 8-chars (e.g. `@T12345678`). Optional; used for matching existing tests. Assigned by Testomat.io on push; never write it when generating. |
 | `type`     | string  | Test state: `manual` or `automated`.                                                                  |
 | `priority` | string  | One of: `low`, `normal`, `important`, `high`, `critical`.                                             |
 | `assignee` | string  | User email for the assignee. Must exist in the project.                                               |
@@ -152,11 +152,12 @@ Test steps use the `## Steps` header section with a nested markdown list format:
 
 ## Examples
 
+Files pulled from Testomat.io contain `id:` lines. The examples below omit them: generated files never include IDs.
+
 ### Minimal suite with one test
 
 ```markdown
 <!-- suite
-id: @S12345678
 -->
 
 # Login Suite
@@ -166,16 +167,13 @@ Tests for login functionality.
 <!-- test
 -->
 
-# Successful Login
-
-User can log in with valid credentials.
+# User can log in with valid email and password
 ```
 
 ### Full suite with metadata and examples
 
 ```markdown
 <!-- suite
-id: @S380c64db
 emoji: 🔐
 tags: smoke, regression
 assignee: qa@example.com
@@ -186,16 +184,17 @@ assignee: qa@example.com
 This suite contains manual tests for the login process.
 
 <!-- test
-id: @T12345678
 type: manual
 priority: high
 assignee: qa@example.com
 tags: critical
 -->
 
-# Successful Login
+# User can log in with valid credentials
 
-A user should be able to log in with valid credentials.
+## Preconditions
+
+- User is not logged in
 
 ## Steps
 
@@ -208,7 +207,7 @@ A user should be able to log in with valid credentials.
 
 <!-- example -->
 
-| Username | Password | Role  |
+| username | password | role  |
 | -------- | -------- | ----- |
 | admin    | admin123 | admin |
 | user     | user123  | user  |
@@ -218,7 +217,6 @@ A user should be able to log in with valid credentials.
 
 ```markdown
 <!-- suite
-id: @S11111111
 -->
 
 # User Registration
@@ -226,19 +224,21 @@ id: @S11111111
 Tests for user registration functionality.
 
 <!-- test
-id: @T22222222
 type: manual
 priority: high
 -->
 
-# Register new user with valid data
+# User can register with valid email and password
 
-Verify that a new user can successfully register with valid information.
+## Preconditions
+
+- User is not logged in
+- No account exists for `anna.smith@example.com`
 
 ## Steps
 
-- Navigate to the registration page
-  *Expected*: Registration form is displayed
+- Open the *Sign up* page (`/signup`).
+  *Expected*: The registration form opens.
 - Enter a valid email address
   *Expected*: Email is accepted and passes validation
 - Enter a strong password (8+ characters with uppercase, lowercase, and numbers)
@@ -255,7 +255,6 @@ Verify that a new user can successfully register with valid information.
 
 ```markdown
 <!-- suite
-id: @S33333333
 -->
 
 # API Testing
@@ -263,14 +262,11 @@ id: @S33333333
 Tests for REST API endpoints.
 
 <!-- test
-id: @T44444444
 type: automated
 priority: critical
 -->
 
-# Create new user via API
-
-Verify that a new user can be created via POST request.
+# Client can create a user via POST /api/users
 
 ## Steps
 
@@ -286,7 +282,6 @@ Verify that a new user can be created via POST request.
 
 ```markdown
 <!-- suite
-id: @S55555555
 emoji: 🛒
 -->
 
@@ -295,12 +290,13 @@ emoji: 🛒
 Tests for the checkout process.
 
 <!-- test
-id: @T66666666
 type: manual
 priority: high
 -->
 
-# Complete checkout with multiple items
+# User can check out a cart with two products
+
+## Preconditions
 
 Verify that a user can complete the checkout process with multiple items in the cart.
 
@@ -362,7 +358,6 @@ Test description
 
 ```markdown
 <!-- suite
-id: @S12345678
 -->
 
 # Suite One
@@ -370,7 +365,6 @@ id: @S12345678
 Description for suite one
 
 <!-- test
-id: @Ta1b2c3d4
 -->
 
 # Test One
@@ -378,7 +372,6 @@ id: @Ta1b2c3d4
 Description
 
 <!-- suite
-id: @S98765432
 -->
 
 # Suite Two
