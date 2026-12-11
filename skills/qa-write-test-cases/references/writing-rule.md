@@ -11,6 +11,8 @@ If the user provided example test cases, follow their style first; then apply th
 ## Test Cases
 
 - A test case consists of a description and steps.
+- One test case covers one user flow (one goal).
+- Negative checks and edge cases get their own test cases.
 - Golden rule: "why" in the description, "what" in the steps.
 - Add the intent to the description if the title is not enough to explain it.
 - Keep the description clear and concise.
@@ -59,6 +61,8 @@ Good vs bad:
 
 - Add preconditions for setup that is required for the test to run but is not part of the test actions.
 - Define the preconditions and initial state of the system as bullet points.
+- Precondition describes the already done action or state. E.g. `User is logged in`, `Project is created`.
+- No actions like "click"; all actiosn are in steps.
 - If relevant, include the user role.
 - Skip preconditions that are not needed or repeat the suite description.
 - Do not include preconditions like "service is running" unless the user explicitly mentioned them or the test is about them.
@@ -98,10 +102,12 @@ Step format rules:
 - Top-level items describe the action to perform.
 - Nested items with `*Expected*` (or `*Expected*:`, `*Expected result*`) describe the observable behavior.
 - Expected results should be specific and verifiable.
+- Do not write filler results that only restate the action (`Credentials are entered`, `Checkbox is selected`). If you cannot name an observable result, the step is setup (move it to preconditions) or redundant (remove it).
 
 Step content rules:
 
-- Each step is a simple sentence. Avoid commas and sub-sentences.
+- Each step is one command: one verb, one action, imperative mood. Avoid commas and sub-sentences.
+- Keep a step under ~15 words, not counting test data. A longer step usually hides two steps.
 - Steps are mechanical: click, send, read, assert.
 - Each step includes exact instructions with concrete, realistic values a tester can act on directly.
 - Do NOT parametrize by default — first-pass test cases should read as executable manual steps, not templates.
@@ -117,7 +123,7 @@ Step content rules:
 - All checks/verifications/assertions belong in the expected result, not in the step action.
 - A code block may follow a step when needed: API request, SQL, shell command, pseudocode, etc.
 
-If an expected result has multiple conditions, split them into separate lines.
+One fact per Expected. If an expected result has multiple conditions, split them into separate lines.
 
 Instead of:
 
