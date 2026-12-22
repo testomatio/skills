@@ -35,6 +35,7 @@ For other ways of installation (Claude Code plugin, Codex, Cursor etc.) see [ins
 | `requirements-from-expected` | Build product requirements from what was intended (issues, requirements, user docs), or update them after the source changed; flags items that contradict each other |
 | `catalog-features` | Catalog the features of one source — codebase, issue tracker (JQL), requirements space, or user docs — as key, title, and link, mirroring the source structure |
 | `detect-product-mismatches` | Compare code, issues, requirements, and user docs with each other — what is not implemented, differs, unspecified, or undocumented |
+| `requirements-states` | Add state specs to feature pages with a lifecycle, a limit or retries — a scripted-yaml formal spec checked in every reachable state, drawn as a state diagram |
 | `epic-requirement-reviewer` | Review epics and features with their subissues: feature breakdown, ambiguities, risks, and acceptance criteria |
 | `qa-explain-behavior`  | Answer QA questions about product behavior — features, flows, rules, edge cases, and what is not implemented |
 | `qa-thinking`          | Analyze a feature from a QA perspective — edge cases, negative flows, abuses, unobvious scenarios |
@@ -133,7 +134,7 @@ Skills are also bundled as [Claude Code plugins](https://docs.testomat.io) via t
 
 | Plugin            | Bundled skills                                                       | Use it to                                                                       |
 | ----------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `requirements`    | `write-user-story`, `requirements-from-code`, `requirements-from-expected`, `catalog-features`, `detect-product-mismatches`, `epic-requirement-reviewer`, `qa-thinking`, `qa-explain-behavior`, `qa-pr-requirements-analyzer`, `pull-request-diff-analyzer` | Write, review, and analyze requirements and features before and during development |
+| `requirements`    | `write-user-story`, `requirements-from-code`, `requirements-from-expected`, `catalog-features`, `detect-product-mismatches`, `requirements-states`, `epic-requirement-reviewer`, `qa-thinking`, `qa-explain-behavior`, `qa-pr-requirements-analyzer`, `pull-request-diff-analyzer` | Write, review, and analyze requirements and features before and during development |
 | `qa-process`      | `qa-lead-strategy-advisor`, `qa-explain-behavior`, `qa-thinking`, `testing-workflow` | Assess QA maturity, prioritize a quality roadmap, explain product behavior, and orchestrate the test lifecycle |
 | `test-management` | `qa-write-test-cases`, `improve-test-cases`, `sync-test-cases-with-tms`, `qa-run-report`, coverage & more | Manage the test case lifecycle: generate, improve, sync to Testomat.io          |
 | `test-automation` | `automate-manual-test-cases`, `debug-fix-failed-flaky-autotests`, `qa-data-seeder`, `analyze-run-report` | Create automated tests, heal failing/flaky autotests, seed test data, and analyze run failures |
