@@ -47,7 +47,8 @@ Gather intent with the `qa-pr-requirements-analyzer` skill first.
 - Section `Is it done`: does the code meet the original request (PR title, issue description, etc).
   - Verdict is `Yes`, `No`, or `Partially`.
   - If the reported problem still reproduces on any path, verdict is `Partially` — never "Yes, with a caveat".
-  - If any `Merge Risks` point says the original problem still happens somewhere, verdict is `Partially`.
+  - If any `Merge Risks` point says the original problem still happens somewhere, verdict is `Partially`
+  - If you choose `Partially` - explain in a line where solution is not complete.
   - Issue summary: at most 15 words. Reasoning: at most 30 words.
 - Section `Backwards Compatibility`: does the change alter behavior of existing features for existing users.
   - If not, write one sentence and stop.
