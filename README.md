@@ -69,12 +69,12 @@ For other ways of installation (Claude Code plugin, Codex, Cursor etc.) see [ins
 
 ### Explorbot
 
-| Skill                    | Description                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| `explorbot-setup`        | Install Explorbot into a project: config, AI provider, login knowledge, verified navigation |
-| `explorbot-fundamentals` | Run, drive and debug Explorbot commands — including with nothing installed in the project |
-| `explorbot-plan`         | Author an Explorbot test plan in markdown so `explorbot test` can run it               |
-| `prima`                  | Drive a browser through described behaviour instead of locators, on top of playwright-cli   |
+The Explorbot skills — `explorbot-setup`, `explorbot-fundamentals`, `explorbot-plan` and `prima` — ship with the [explorbot](https://www.npmjs.com/package/explorbot) package, so an installed skill always matches the installed CLI:
+
+```bash
+npx explorbot skills install            # into this project
+npx explorbot skills install --global   # into the home directory
+```
 
 ---
 
@@ -121,9 +121,6 @@ testomatio/skills
     ├── qa-process/
     │   └── skills/
     │       └── [symlinks to ../../skills/*]
-    ├── explorbot/
-    │   └── skills/
-    │       └── [symlinks to ../../skills/*]
     └── ...
 ```
 
@@ -137,7 +134,6 @@ Skills are also bundled as [Claude Code plugins](https://docs.testomat.io) via t
 | `qa-process`      | `qa-lead-strategy-advisor`, `qa-explain-behavior`, `qa-thinking`, `testing-workflow` | Assess QA maturity, prioritize a quality roadmap, explain product behavior, and orchestrate the test lifecycle |
 | `test-management` | `qa-write-test-cases`, `improve-test-cases`, `sync-test-cases-with-tms`, `qa-run-report`, coverage & more | Manage the test case lifecycle: generate, improve, sync to Testomat.io          |
 | `test-automation` | `automate-manual-test-cases`, `debug-fix-failed-flaky-autotests`, `qa-data-seeder`, `analyze-run-report` | Create automated tests, heal failing/flaky autotests, seed test data, and analyze run failures |
-| `explorbot`       | `explorbot-setup`, `explorbot-fundamentals`, `explorbot-plan`, `prima` | Install, configure, run, debug and plan Explorbot autonomous AI web tests, and drive a browser with prima |
 
 ## Links
 
